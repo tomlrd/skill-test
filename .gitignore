@@ -1,0 +1,15 @@
+# Environment variables - ignore .env but keep .env.example
+.env
+**.env
+!.env.example
+!**/.env.example
+
+# Cursor files - ignore everywhere
+.cursorignore
+**/.cursorignore
+.cursor/
+**/.cursor/
+
+# Node modules
+node_modules/
+**/node_modules/

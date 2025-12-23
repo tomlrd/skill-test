@@ -1,0 +1,29 @@
+===========================================
+BUG FIX SUMMARY - DESCRIPTION FIELD
+===========================================
+
+PROBLEM:
+--------
+The "description" field was not being saved when creating a new notice.
+
+ROOT CAUSE:
+-----------
+Naming inconsistency: the frontend form was using "content" instead of "description".
+The backend was already correctly expecting "description" - no backend changes needed.
+
+FIXES (2 files - FRONTEND ONLY):
+---------------------------------
+
+1. frontend/src/domains/notice/pages/add-notice-page.tsx
+   Line 19: content: '' → description: ''
+
+2. frontend/src/domains/notice/components/notice-form.tsx
+   Line 89: register('content') → register('description')
+
+BACKEND:
+--------
+✅ No changes needed - backend already expects "description" correctly.
+
+RESULT:
+-------
+✅ The description field is now correctly saved to the database.
